@@ -9,7 +9,7 @@ const redBar = {
   x: 60,
   y: 100,
   width: 100,
-  height: 300,
+  height: 260,
   color: "rgba(255,0,0,0.5)"
 };
 
@@ -36,12 +36,29 @@ const greenBar = {
   x: 520,
   y: 100,
   width: 100,
-  height: 300,
+  height: 320,
   color: "rgba(0,255,0,0.5)"
 };
 
+// Purple
+const purpleBar = {
+  x: 680,
+  y: 100,
+  width: 100,
+  height: 400,
+  color: "rgba(154, 0, 154, 0.5)"
+};
 
-const bars = [redBar, blueBar, yellowBar, greenBar];
+// Cyan
+const cyanBar = {
+  x: 680,
+  y: 100,
+  width: 100,
+  height: 300,
+  color: "rgba(94, 236, 255, 0.5)"
+};
+
+const bars = [redBar, blueBar, yellowBar, greenBar, purpleBar, cyanBar];
 
 function draw() {
   ctx.clearRect(0, 0, canvas.width, canvas.height);
@@ -82,9 +99,33 @@ function resizeCanvas() {
   draw();
 }
 
+function shuffleBars() {
+  const spacing = 100+40;
+  const startX =
+    (canvas.clientWidth - (bars.length - 1) * spacing - bars[0].width) / 2;
 
+  // 基準位置を作る
+  const positions = [];
+  for (let i = 0; i < bars.length; i++) {
+    positions.push(startX + i * spacing);
+  }
+
+  // Fisher-Yates シャッフル
+  for (let i = positions.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [positions[i], positions[j]] = [positions[j], positions[i]];
+  }
+
+  // 少しランダムにずらす
+  bars.forEach((bar, i) => {
+    bar.x = positions[i] + (Math.random() - 0.5) * 120; // ±20px
+  });
+
+  draw();
+}
 
 resizeCanvas();
+shuffleBars() 
 window.addEventListener("resize", resizeCanvas);
 
 // ------ Dragging logic ------ //
@@ -131,3 +172,9 @@ canvas.addEventListener("mouseup", () => {
 canvas.addEventListener("mouseleave", () => {
   draggingBar = null;
 });
+
+// ------ Shuffle logic ------ //
+const shuffleBtn = document.getElementById("shuffleBtn");
+shuffleBtn.addEventListener("click", () => {
+  shuffleBars();
+}); 
