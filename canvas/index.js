@@ -7,6 +7,7 @@ ctx.globalCompositeOperation = "multiply";
 // Red
 const redBar = {
   x: 60,
+  targetX: 60,
   y: 100,
   width: 100,
   height: 260,
@@ -16,6 +17,7 @@ const redBar = {
 // Blue
 const blueBar = {
   x: 120,
+  targetX: 120,
   y: 100,
   width: 100,
   height: 360,
@@ -25,6 +27,7 @@ const blueBar = {
 // Yellow
 const yellowBar = {
   x: 360,
+  targetX: 360,
   y: 100,
   width: 100,
   height: 430,
@@ -34,6 +37,7 @@ const yellowBar = {
 // Green
 const greenBar = {
   x: 520,
+  targetX: 520,
   y: 100,
   width: 100,
   height: 320,
@@ -43,6 +47,7 @@ const greenBar = {
 // Purple
 const purpleBar = {
   x: 680,
+  targetX: 680,
   y: 100,
   width: 100,
   height: 400,
@@ -51,7 +56,8 @@ const purpleBar = {
 
 // Cyan
 const cyanBar = {
-  x: 680,
+  x: 840,
+  targetX: 840,
   y: 100,
   width: 100,
   height: 300,
@@ -63,8 +69,12 @@ const bars = [redBar, blueBar, yellowBar, greenBar, purpleBar, cyanBar];
 function draw() {
   ctx.clearRect(0, 0, canvas.width, canvas.height);
 
+
   bars.forEach(bar => {  
     ctx.fillStyle = bar.color;
+
+  // ★追加
+    bar.x += (bar.targetX - bar.x) * 0.08;
 
     const y = canvas.clientHeight - bar.height;
     
@@ -118,7 +128,7 @@ function shuffleBars() {
 
   // 少しランダムにずらす
   bars.forEach((bar, i) => {
-    bar.x = positions[i] + (Math.random() - 0.5) * 120; // ±20px
+    bar.targetX  = positions[i] + (Math.random() - 0.5) * 120; // ±20px
   });
 
   draw();
@@ -161,7 +171,7 @@ canvas.addEventListener("mousedown", (e) => {
 canvas.addEventListener("mousemove", (e) => {
   if (!draggingBar) return;
 
-  draggingBar.x = e.offsetX - offsetX;
+  draggingBar.targetX = e.offsetX - offsetX;
 
   draw();
 });
@@ -173,8 +183,22 @@ canvas.addEventListener("mouseleave", () => {
   draggingBar = null;
 });
 
+function animate() {
+  draw();
+  requestAnimationFrame(animate);
+}
+
+animate();
+
 // ------ Shuffle logic ------ //
 const shuffleBtn = document.getElementById("shuffleBtn");
 shuffleBtn.addEventListener("click", () => {
   shuffleBars();
 }); 
+
+shuffleBtn.addEventListener("click", () => {
+  shuffleBtn.classList.remove("clicked");
+  void shuffleBtn.offsetWidth;
+  shuffleBtn.classList.add("clicked");
+  shuffleBars();
+});

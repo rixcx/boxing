@@ -67,14 +67,30 @@
       border-radius: 999px;
       color: #333;
       cursor: pointer;
-      transition: transform 0.2s ease;
+      transition: transform 0.2s ease, filter 0.2s ease;
       font-family: "Inter", "Noto Sans JP", sans-serif;
       font-weight: 900;
     }
     #shuffleBtn:hover {
-      transition: transform 0.2s ease;
-      transform: scale3d(1.05, 1.05, 1.05);
-    }    
+      transition: transform 0.2s ease, filter 0.2s ease;
+      filter: drop-shadow(0 10px 24px rgba(255, 255, 255, 1));
+    }
+    #shuffleBtn.clicked {
+      animation: pop .2s ease;
+    }
+    @keyframes pop {
+      0% {
+        transform: scale(1);
+      }
+
+      40% {
+        transform: scale(0.9);
+      }
+
+      100% {
+        transform: scale(1);
+      }
+    }
   </style>
 </head>
 <body>
