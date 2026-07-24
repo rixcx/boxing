@@ -73,7 +73,6 @@ function draw() {
   bars.forEach(bar => {  
     ctx.fillStyle = bar.color;
 
-  // ★追加
     bar.x += (bar.targetX - bar.x) * 0.08;
 
     const y = canvas.clientHeight - bar.height;
@@ -147,7 +146,6 @@ canvas.addEventListener("mousedown", (e) => {
   const mouseX = e.offsetX;
   const mouseY = e.offsetY;
 
-  // Check if the mouse is over any bar
   // 手前の棒を優先するため後ろから調べる
   for (let i = bars.length - 1; i >= 0; i--) {
     const bar = bars[i];
