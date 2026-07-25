@@ -10,7 +10,7 @@ const redBar = {
   targetX: 60,
   y: 100,
   width: 100,
-  height: 260,
+  height: 280,
   color: "rgba(255,0,0,0.5)"
 };
 
@@ -20,7 +20,7 @@ const blueBar = {
   targetX: 120,
   y: 100,
   width: 100,
-  height: 360,
+  height: 380,
   color: "rgba(0,0,255,0.5)"
 };
 
@@ -30,7 +30,7 @@ const yellowBar = {
   targetX: 360,
   y: 100,
   width: 100,
-  height: 430,
+  height: 450,
   color: "rgba(255,255,0,0.5)"
 };
 
@@ -40,7 +40,7 @@ const greenBar = {
   targetX: 520,
   y: 100,
   width: 100,
-  height: 320,
+  height: 340,
   color: "rgba(0,255,0,0.5)"
 };
 
@@ -50,7 +50,7 @@ const purpleBar = {
   targetX: 680,
   y: 100,
   width: 100,
-  height: 400,
+  height: 420,
   color: "rgba(154, 0, 154, 0.5)"
 };
 

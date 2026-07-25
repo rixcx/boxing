@@ -15,6 +15,11 @@
       height: 100%;
       background: #e6e6e6;
       font-family: serif;
+      image-rendering: pixelated;
+      -webkit-font-smoothing: none;
+      -moz-osx-font-smoothing: auto;
+      text-rendering: optimizeSpeed;
+      
     }
     .content{
       display: flex;
@@ -31,7 +36,8 @@
     }
     .header {
       padding: 4px 0;
-      font-size: 18px;
+      font-size: 20px;
+      font-weight: 800;
       text-align: center;
       width: 100%;
       background: linear-gradient(to right, #2d24d0, #1a1a1a);
@@ -39,6 +45,32 @@
     }
     .inner {
       padding: 12px;
+      font-weight: 600;
+    }
+    .list {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+    }
+    .list ul {
+      list-style: none;
+      padding-left: 0;
+    }
+    .list li {
+      position: relative;
+      padding-left: 16px;
+    }
+    .list li::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 0.6em;
+      width: 6px;
+      height: 6px;
+      background: #353535;
+      box-shadow:
+        inset 0.8px 0.8px 0 #dadada,
+        inset -1px -1px 0 #292828;
     }
   </style>
 </head>
@@ -48,7 +80,7 @@
   <section class="content">
     <div class="header">Projects</div>
     <div class="inner">
-      <ul>
+      <ul class="list">
         <li><a href="/canvas/index.html" target="_blank">SHUFFLE BARS</a></li>
       </ul>
     </div>
