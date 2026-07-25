@@ -20,7 +20,7 @@ const blueBar = {
   targetX: 120,
   y: 100,
   width: 100,
-  height: 380,
+  height: 340,
   color: "rgba(0,0,255,0.5)"
 };
 
@@ -30,7 +30,7 @@ const yellowBar = {
   targetX: 360,
   y: 100,
   width: 100,
-  height: 450,
+  height: 380,
   color: "rgba(255,255,0,0.5)"
 };
 
@@ -40,7 +40,7 @@ const greenBar = {
   targetX: 520,
   y: 100,
   width: 100,
-  height: 340,
+  height: 450,
   color: "rgba(0,255,0,0.5)"
 };
 
